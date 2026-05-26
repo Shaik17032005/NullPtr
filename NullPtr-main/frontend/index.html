@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NullPtr - Master Your Engineering Subjects</title>
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.cloudinary.com https://lh3.googleusercontent.com https://*.googleusercontent.com; frame-src 'self' https://accounts.google.com; connect-src 'self' http://localhost:5000 https://*.cloudinary.com https://api.cloudinary.com https://cloudflareinsights.com https://*.onrender.com https://*.vercel.app https://accounts.google.com https://www.googleapis.com; worker-src 'self'; base-uri 'self'; form-action 'self';" />
+
+    <!-- 🛡️ Nuclear Storage Shield (Must be first to prevent module crashes) -->
+    <script>
+        (function () {
+            const createSafeStorage = (t) => {
+                try {
+                    const k = "__s_t__";
+                    window[t].setItem(k, k);
+                    window[t].removeItem(k);
+                    return window[t];
+                } catch (e) {
+                    const s = {};
+                    return {
+                        getItem: (k) => s[k] || null,
+                        setItem: (k, v) => { s[k] = String(v); },
+                        removeItem: (k) => { delete s[k]; },
+                        clear: () => { for (let x in s) delete s[x]; },
+                        key: (i) => Object.keys(s)[i] || null,
+                        get length() { return Object.keys(s).length; }
+                    };
+                }
+            };
+            try {
+                if (!window.localStorage) window.localStorage = createSafeStorage('localStorage');
+                if (!window.sessionStorage) window.sessionStorage = createSafeStorage('sessionStorage');
+            } catch (e) { }
+            const isErr = (e) => {
+                const m = (e?.message || (typeof e === 'string' ? e : '')).toLowerCase();
+                return m.includes('access to storage is not allowed') || m.includes('securityerror') || m.includes('idbdatabase') || m.includes('indexeddb');
+            };
+            window.addEventListener('unhandledrejection', (ev) => { if (isErr(ev.reason)) { ev.preventDefault(); ev.stopPropagation(); } }, true);
+            window.addEventListener('error', (ev) => { if (isErr(ev.error) || isErr(ev.message)) { ev.stopImmediatePropagation(); } }, true);
+        })();
+    </script>
+
+    <meta name="description"
+        content="NullPtr - The ultimate study platform for CS & Engineering students. Practice MCQs, Fill in the Blanks, and Q&A - Works Offline!" />
+    <meta name="author" content="NullPtr" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" crossorigin="use-credentials" />
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="NullPtr" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="NullPtr - Master Your Engineering Subjects" />
+    <meta property="og:description"
+        content="The ultimate study platform for CS & Engineering students - Works Offline!" />
+    <meta property="og:type" content="website" />
+</head>
+
+<body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>

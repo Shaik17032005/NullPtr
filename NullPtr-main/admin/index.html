@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- Enhanced mobile viewport for better responsiveness -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+
+  <title>NullPtr Admin - Question Management</title>
+  <meta name="description"
+    content="NullPtr Admin Panel - Manage subjects, units, and questions for CS & Engineering students" />
+  <meta name="author" content="NullPtr" />
+
+  <!-- Security: Performance and modern standards -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- Prevent automatic phone number detection (iOS) -->
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- Mobile Web App Capable -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NullPtr Admin" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="NullPtr Admin Panel" />
+  <meta property="og:description" content="Manage your NullPtr learning content" />
+  <meta property="og:type" content="website" />
+
+  <!-- Theme Color for Mobile Browsers -->
+  <meta name="theme-color" content="#8b5cf6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1e1b4b" media="(prefers-color-scheme: dark)" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.cloudinary.com; connect-src 'self' http://localhost:5000 https://*.cloudinary.com https://api.cloudinary.com https://cloudflareinsights.com https://*.onrender.com https://*.vercel.app; worker-src 'self'; base-uri 'self'; form-action 'self';" />
+
+  <!-- 🛡️ Nuclear Storage Shield (Must be first to prevent module crashes) -->
+  <script>
+    (function () {
+      const createSafeStorage = (t) => {
+        try {
+          const k = "__s_t__";
+          window[t].setItem(k, k);
+          window[t].removeItem(k);
+          return window[t];
+        } catch (e) {
+          const s = {};
+          return {
+            getItem: (k) => s[k] || null,
+            setItem: (k, v) => { s[k] = String(v); },
+            removeItem: (k) => { delete s[k]; },
+            clear: () => { for (let x in s) delete s[x]; },
+            key: (i) => Object.keys(s)[i] || null,
+            get length() { return Object.keys(s).length; }
+          };
+        }
+      };
+      try {
+        if (!window.localStorage) window.localStorage = createSafeStorage('localStorage');
+        if (!window.sessionStorage) window.sessionStorage = createSafeStorage('sessionStorage');
+      } catch (e) { }
+      const isErr = (e) => {
+        const m = (e?.message || (typeof e === 'string' ? e : '')).toLowerCase();
+        return m.includes('access to storage is not allowed') || m.includes('securityerror') || m.includes('idbdatabase') || m.includes('indexeddb');
+      };
+      window.addEventListener('unhandledrejection', (ev) => { if (isErr(ev.reason)) { ev.preventDefault(); ev.stopPropagation(); } }, true);
+      window.addEventListener('error', (ev) => { if (isErr(ev.error) || isErr(ev.message)) { ev.stopImmediatePropagation(); } }, true);
+    })();
+  </script>
+
+  <!-- Preconnect to external resources for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>
